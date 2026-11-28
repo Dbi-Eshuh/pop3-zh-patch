@@ -1,0 +1,46 @@
+{
+ "file": "VIDEO06.en",
+ "duration": 54.04,
+ "cues": [
+  {
+   "start": 34.06,
+   "end": 35.16,
+   "text": "No!"
+  },
+  {
+   "start": 35.82,
+   "end": 36.44,
+   "text": "What is this?"
+  },
+  {
+   "start": 36.92,
+   "end": 37.32,
+   "text": "No!"
+  },
+  {
+   "start": 41.42,
+   "end": 41.94,
+   "text": "No!"
+  },
+  {
+   "start": 43.44,
+   "end": 44.54,
+   "text": "No!"
+  },
+  {
+   "start": 45.72,
+   "end": 46.82,
+   "text": "No!"
+  },
+  {
+   "start": 48.6,
+   "end": 49.7,
+   "text": "No!"
+  },
+  {
+   "start": 52.62,
+   "end": 54.02,
+   "text": "You"
+  }
+ ]
+}

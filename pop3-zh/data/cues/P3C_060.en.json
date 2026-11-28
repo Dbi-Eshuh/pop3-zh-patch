@@ -1,0 +1,46 @@
+{
+ "file": "P3C_060.en",
+ "duration": 95.0,
+ "cues": [
+  {
+   "start": 3.04,
+   "end": 6.1,
+   "text": "This is not what the Naga promised!"
+  },
+  {
+   "start": 38.4,
+   "end": 40.46,
+   "text": "This world was not meant for me,"
+  },
+  {
+   "start": 41.06,
+   "end": 42.68,
+   "text": "but there are others,"
+  },
+  {
+   "start": 43.34,
+   "end": 46.9,
+   "text": "and I will find my place just just as you have found yours."
+  },
+  {
+   "start": 60.82,
+   "end": 62.32,
+   "text": "Be free now, Prince."
+  },
+  {
+   "start": 63.46,
+   "end": 64.86,
+   "text": "Your journey is at an end."
+  },
+  {
+   "start": 77.24,
+   "end": 78.78,
+   "text": "What is it?"
+  },
+  {
+   "start": 84.13,
+   "end": 90.98,
+   "text": "All that is yours is a rightfully mine, and mine it will be."
+  }
+ ]
+}

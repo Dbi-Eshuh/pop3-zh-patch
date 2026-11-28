@@ -1,0 +1,61 @@
+{
+ "file": "P3C_050.en",
+ "duration": 115.84,
+ "cues": [
+  {
+   "start": 1.0,
+   "end": 2.5,
+   "text": "Be on your guard."
+  },
+  {
+   "start": 3.0,
+   "end": 5.44,
+   "text": "I always am."
+  },
+  {
+   "start": 17.9,
+   "end": 18.48,
+   "text": "Run!"
+  },
+  {
+   "start": 47.84,
+   "end": 54.16,
+   "text": "You have saved the people of this city,"
+  },
+  {
+   "start": 55.16,
+   "end": 59.98,
+   "text": "and we have come to repaid the claim of the"
+  },
+  {
+   "start": 61.88,
+   "end": 62.88,
+   "text": "Ahhhh!"
+  },
+  {
+   "start": 83.16,
+   "end": 86.3,
+   "text": "You cannot kill these creatures!"
+  },
+  {
+   "start": 86.76,
+   "end": 88.64,
+   "text": "But we can slowly!"
+  },
+  {
+   "start": 89.28,
+   "end": 90.34,
+   "text": "No, Prince!"
+  },
+  {
+   "start": 90.92,
+   "end": 95.8,
+   "text": "Find the Miser and finish him, so that this nightmare might find the"
+  },
+  {
+   "start": 95.8,
+   "end": 96.04,
+   "text": "end!"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+# Build, toolchain, and runtime caches
+__pycache__/
+*.pyc
+*.o
+*.obj
+*.log
+
+# Large local development directories in pop3-zh
+/pop3-zh/build/
+/pop3-zh/dist/
+/pop3-zh/work/
+/pop3-zh/venv/
+/pop3-zh/toolchain/
+/pop3-zh/handoff/
+
+# Raw extracted game dumps, audio, and original binary assets
+/pop3-zh/data/audio/
+/pop3-zh/data/text/
+/pop3-zh/data/cues_medium/
+/pop3-zh/data/cues_small/
+/pop3-zh/data/transcripts/
+/pop3-zh/data/ui/font_sources/*.mft
+/pop3-zh/data/ui/font_sources/*.png
+/pop3-zh/data/ui/mgb_strings.json
+/pop3-zh/data/ui/mft_glyphs.csv
+/pop3-zh/data/ui/strings_to_translate.txt
+/pop3-zh/data/ui/todo.txt
+
+# Internal handoff and exploratory notes
+/pop3-zh/FONT-RE.md
+/pop3-zh/PLAN.md
+/pop3-zh/STATUS.md
+/pop3-zh/README.md
+/pop3-zh/docs/PUBLISHING_HANDOFF.md
+/pop3-zh/docs/README_REVIEW.md
+/pop3-zh/docs/evidence/
+
+# Release binary artifacts (distributed via GitHub Releases)
+/pop3-zh-patch.zip
+/汉化安装器.exe
+/payload/
+
+# Exploratory one-off scripts in pop3-zh/tools (only core build/test tools are tracked)
+/pop3-zh/tools/*
+!/pop3-zh/tools/build_atlas_from_subs.py
+!/pop3-zh/tools/build_ui_fonts.py
+!/pop3-zh/tools/build_ui_text.py
+!/pop3-zh/tools/check_release.py
+!/pop3-zh/tools/check_subs.py
+!/pop3-zh/tools/check_ui_zh.py
+!/pop3-zh/tools/compile.ps1
+!/pop3-zh/tools/compile_installer.ps1
+!/pop3-zh/tools/install_patch.ps1
+!/pop3-zh/tools/make_atlas.py
+!/pop3-zh/tools/make_subs.py
+!/pop3-zh/tools/make_ui_dist.py
+!/pop3-zh/tools/mft_parse_full.py
+!/pop3-zh/tools/mgb_parse.py
+!/pop3-zh/tools/test_display.cpp
+!/pop3-zh/tools/test_gameplay.cpp
+!/pop3-zh/tools/test_install_patch.py
+!/pop3-zh/tools/test_installer_preview.cpp
+!/pop3-zh/tools/test_native_ui_layout.cpp
+!/pop3-zh/tools/test_overlay_render.cpp
+!/pop3-zh/tools/test_pc_dialogs.py
+!/pop3-zh/tools/test_ui_actions.cpp
+!/pop3-zh/tools/test_ui_patch.py

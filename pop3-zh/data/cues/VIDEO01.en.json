@@ -1,0 +1,41 @@
+{
+ "file": "VIDEO01.en",
+ "duration": 88.56,
+ "cues": [
+  {
+   "start": 8.44,
+   "end": 13.68,
+   "text": "I thought my homeland would receive me with open arms, but my only"
+  },
+  {
+   "start": 13.68,
+   "end": 16.76,
+   "text": "welcome was fire and arrows."
+  },
+  {
+   "start": 17.54,
+   "end": 19.84,
+   "text": "Nothing in my kingdom is the way it was."
+  },
+  {
+   "start": 20.8,
+   "end": 22.08,
+   "text": "Not even me."
+  },
+  {
+   "start": 25.62,
+   "end": 27.12,
+   "text": "No more suffering."
+  },
+  {
+   "start": 27.94,
+   "end": 29.2,
+   "text": "I can stop this!"
+  },
+  {
+   "start": 33.7,
+   "end": 35.46,
+   "text": "Stay back!"
+  }
+ ]
+}

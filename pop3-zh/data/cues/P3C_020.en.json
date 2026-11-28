@@ -1,0 +1,76 @@
+{
+ "file": "P3C_020.en",
+ "duration": 117.04,
+ "cues": [
+  {
+   "start": 1.2,
+   "end": 3.08,
+   "text": "This is how it happened."
+  },
+  {
+   "start": 3.94,
+   "end": 5.54,
+   "text": "This is how I died."
+  },
+  {
+   "start": 7.08,
+   "end": 8.0,
+   "text": "No!"
+  },
+  {
+   "start": 15.74,
+   "end": 17.96,
+   "text": "What have we here?"
+  },
+  {
+   "start": 21.08,
+   "end": 22.56,
+   "text": "The Vizier."
+  },
+  {
+   "start": 23.52,
+   "end": 26.92,
+   "text": "Ah, you must be the Prince of Persia."
+  },
+  {
+   "start": 27.32,
+   "end": 29.18,
+   "text": "Come home at last."
+  },
+  {
+   "start": 29.18,
+   "end": 31.34,
+   "text": "Too late, I'm afraid."
+  },
+  {
+   "start": 34.68,
+   "end": 39.28,
+   "text": "I believe I have something of yours."
+  },
+  {
+   "start": 40.5,
+   "end": 41.5,
+   "text": "No!"
+  },
+  {
+   "start": 42.24,
+   "end": 42.76,
+   "text": "Kailena!"
+  },
+  {
+   "start": 59.18,
+   "end": 59.3,
+   "text": "No!"
+  },
+  {
+   "start": 72.56,
+   "end": 77.78,
+   "text": "I promise of power for you!"
+  },
+  {
+   "start": 78.54,
+   "end": 80.8,
+   "text": "I will be immortal!"
+  }
+ ]
+}
