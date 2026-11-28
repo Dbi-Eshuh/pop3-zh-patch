@@ -1,0 +1,244 @@
+{
+  "exe_sha256": "febbabb37d355ebbe51c4e8cd4172ad825870c759b529421f361a13339aa0941",
+  "files": [
+    {
+      "path": "d3d9.dll",
+      "sha256": "ffe8bdc9d3c60fc221f6ff6352002c97f2182c4eaf9f3c0c2409d929ec10140b"
+    },
+    {
+      "path": "pop3zh/subtitles.txt",
+      "sha256": "96097e20380fec684f3cec73ddbfb812275eea6df531532814ecacadc55487b0"
+    },
+    {
+      "path": "pop3zh/font-atlas.bin",
+      "sha256": "a3e0a697a3b7aa96bf115327585b5d0892b6aaca3162fc1c9818a73c84bdea80"
+    },
+    {
+      "path": "pop3zh/overlay.ini",
+      "sha256": "d5d9ddc8d7650afd28b5bde4585bcc7b5c20690379bde6c1006509580c5604b1"
+    },
+    {
+      "path": "pop3zh/ui-fonts.bin",
+      "sha256": "28d2d9e3bc8c57a78703343c075c031f15bbc90a7d6fec9e5e9d91991f471ce7"
+    },
+    {
+      "path": "pop3zh/OFL-NotoSerifSC.txt",
+      "sha256": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/GSPS2.MGB",
+      "sha256": "ff5b5167f408c0d500b39dbe4edf0b11357553e866524ea7bbfbfbcb69896266",
+      "original_sha256": "028a2588d5b72ec939ebc1d5cddf5694ab2527e19e9e18baf2b558ebaaef4533"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/MENU.MGB",
+      "sha256": "a2b562e47b3f1cfa65ab239c7db0a2ac90ed51d517e84880d6986f326d673a29",
+      "original_sha256": "20b0a848fcc30c196f3d0df34fd136b98175f913b54bc77d547c4be9b86d7930"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/SGPS2.MGB",
+      "sha256": "8aef190204a8ff8e1916337b530f261081e693cf59a43d5b3d53a6662cd8e90b",
+      "original_sha256": "83e8ad895aef4a8ac07c2e71706cf5687341b9e297983cf96f7e14a515881dcd"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/SVNMS.MGB",
+      "sha256": "2034c3e56bff198b3918c5be06a106cceb9199acc1ba56dff3aace3afdae082e",
+      "original_sha256": "f908439b7323d0658092030211f6ca92386ab26bac21f7ed4e9b63303a19098f"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/SVPTS.MGB",
+      "sha256": "9bf20ca4ae0a6b90da2b8881d7b30efbea5dae2f8187902366dac8a6d143ab7f",
+      "original_sha256": "756d436679d7846f060f98cd8bb7f26d451e511eaf6d80f73f761bb3a59800db"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/T100.MGB",
+      "sha256": "6eabd87c1cffca34f57b68ed5636b08f059d65ab436a5f093075237ab34670ce",
+      "original_sha256": "0c7badc23f4d68760b0e11c963c3a62b6887ca12f847d5db3de92467e2f288f5"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/T110.MGB",
+      "sha256": "f46712d8feb6d460d5556849084d9b8351e87460019ac846feb92c9400d38938",
+      "original_sha256": "7c34e6db74273acc9b055a05806d527f1a14805f7a55643bb20bfdfafbd81de2"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/T200.MGB",
+      "sha256": "ee603aeb186371196d380169d4f80e9a7928394c739911dc7355792dcc714535",
+      "original_sha256": "dd576bb25d2c550ca3fb631475adf167acf37427753f0672946d061cb24c3a80"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/T300.MGB",
+      "sha256": "f9703c59490d1acf8fdf489e67bb3e751f7e6456ef093923a43c9be006656217",
+      "original_sha256": "2330e1b409b1d2cac2ae389d1aa136229e1cf053d24458517c97ebd3ce1899da"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/T310.MGB",
+      "sha256": "d5e315367f440e348b8d4aaad7f979388343d064ed7d7a3a89b8ce4be7c94b60",
+      "original_sha256": "2a7ef6c037129ea25daae30d38e23bdcfcda3aa3c9c9d54ca1fc5f88736d9858"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/T320.MGB",
+      "sha256": "ae3735c32f1ede7f1ba40e9eb884dfd6d35a3b123d0914d6ab78b0d3bd407ae4",
+      "original_sha256": "d595a05c145d95762677e18ac86dcf96cd4bcfceb83757933b9eb434a4863ed2"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/T400.MGB",
+      "sha256": "99c0d6452c021ee6c8c9d66de02dc7854d0afd34c15d91765904c49a9eeac994",
+      "original_sha256": "aef9d9ae9dea9d929ae50fbad5249e98b9451d63ee4b9974527b8f13b6ef3b35"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/T610.MGB",
+      "sha256": "20fdf226cacbac629c3672463051aaaf221ef2a553a2324901429da29d7090b9",
+      "original_sha256": "7ca39484439409910b6ccaa5e697d38c93824c57d2f591fb05e611e9920d87ec"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/TE.MGB",
+      "sha256": "4f70666e2abb445cf22f87216e3931787870dcd49129ebceb22645bc173f886f",
+      "original_sha256": "f484beab26d0f6409db972fe273ae2e6c982e5b38b458d41bc55ff3d3ba41c88"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/TFI.MGB",
+      "sha256": "f5427e864fa1263cf3a71bc08c9502ee83a83acfcd9fb9b3714ef797a7142000",
+      "original_sha256": "2f89e2ba228b155a2ff3d993c984b9c6c26c15955160dc369882bcae44a778d8"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/TSG.MGB",
+      "sha256": "4fd11e5c3e31d485c3e12b523b89f03ff66664daf1d43452de3fd0e30e6367e0",
+      "original_sha256": "a005d3daa4969f5b55ed1132e1b4d15e568a4e6454dd4bd72a9438d8404e2788"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/TSK.MGB",
+      "sha256": "01caf3116efe372b28c651057603a47f6c59f3f0732d73a6e76914fb4c336253",
+      "original_sha256": "e3240c71722f11e5d4b5ad138359711125c1ac3a5b87138b7f2e6310be32863f"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/TSPC.MGB",
+      "sha256": "925dd77eeff53ae111655b9f3f99452804769dfe3f921879dcd9d92ef918b04e",
+      "original_sha256": "8f80c2d06af771f993fac8d27ded82142569ae7b8c1a627761c2fddc9b003b6f"
+    },
+    {
+      "path": "Menu/ENGLISH/EU/TWC.MGB",
+      "sha256": "d9b850a35950cd7ee1817c4b983f13ac0540618885025071c5bd7962184e208f",
+      "original_sha256": "4479a808bebf239ae4cf790e8f0061fbc3f4f65c0c0ddc27e82144c071f7307c"
+    },
+    {
+      "path": "Menu/ENGLISH/Fonts/POP3_24.mft",
+      "sha256": "673685369dbb4f67b3b683a5d84e4d414b97044e2c1eeed88cc4a15b577c8c4a",
+      "original_sha256": "6f7a64fa47d7e0b581d41f500a085c7ff47bf9b6384296d20454cec8d9483a71"
+    },
+    {
+      "path": "Menu/ENGLISH/Fonts/POP3_54.mft",
+      "sha256": "9ab3d710220032ff3c024da8d6e663d24711bf97d685c12fee1149f2926a0519",
+      "original_sha256": "c1b566f25145f14eddcf34a5dd773554518c08174cc05f4707cd9681abb9d718"
+    },
+    {
+      "path": "Menu/ENGLISH/P3Common.mgb",
+      "sha256": "748b424f5422e7bfd346a2181bdf858c56d3ffc25f430bdfdd0bb76952277fb5",
+      "original_sha256": "365d9ba61f73918b2c5a8023ecb56d1278f74efc96e21d9afb413ccf365b6693"
+    },
+    {
+      "path": "Menu/ENGLISH/P3InGame.mgb",
+      "sha256": "ff02c6e88d8aeec356cac81e6a8ded10a641741b5e17879f811360c7d59855dd",
+      "original_sha256": "7ee79bf8319a5f8dc8751c69f0ff1120bed47c9ddf2d2e4278ab68053cf44123"
+    },
+    {
+      "path": "Menu/ENGLISH/P3Main.mgb",
+      "sha256": "7bfc00936da4cb04b617d16247872ccd0cafb1e20287323c16663900009c33c0",
+      "original_sha256": "5dbb08f2162330a7ee4b0165461b0470072cd86e94e6ed90a393fba64a5b4e01"
+    },
+    {
+      "path": "Menu/ENGLISH/US/GSPS2.MGB",
+      "sha256": "449e86f9ad90d28d8b0892081aa4acc7fc08bbcf27fc1a708906a6d7a975d348",
+      "original_sha256": "dcf55fceb072569f5815599cc348c05d1754148c3705ffb1724a7e783b4edbbb"
+    },
+    {
+      "path": "Menu/ENGLISH/US/MENU.MGB",
+      "sha256": "a2b562e47b3f1cfa65ab239c7db0a2ac90ed51d517e84880d6986f326d673a29",
+      "original_sha256": "20b0a848fcc30c196f3d0df34fd136b98175f913b54bc77d547c4be9b86d7930"
+    },
+    {
+      "path": "Menu/ENGLISH/US/SGPS2.MGB",
+      "sha256": "8aef190204a8ff8e1916337b530f261081e693cf59a43d5b3d53a6662cd8e90b",
+      "original_sha256": "83e8ad895aef4a8ac07c2e71706cf5687341b9e297983cf96f7e14a515881dcd"
+    },
+    {
+      "path": "Menu/ENGLISH/US/SVNMS.MGB",
+      "sha256": "2034c3e56bff198b3918c5be06a106cceb9199acc1ba56dff3aace3afdae082e",
+      "original_sha256": "f908439b7323d0658092030211f6ca92386ab26bac21f7ed4e9b63303a19098f"
+    },
+    {
+      "path": "Menu/ENGLISH/US/SVPTS.MGB",
+      "sha256": "9bf20ca4ae0a6b90da2b8881d7b30efbea5dae2f8187902366dac8a6d143ab7f",
+      "original_sha256": "756d436679d7846f060f98cd8bb7f26d451e511eaf6d80f73f761bb3a59800db"
+    },
+    {
+      "path": "Menu/ENGLISH/US/T100.MGB",
+      "sha256": "6eabd87c1cffca34f57b68ed5636b08f059d65ab436a5f093075237ab34670ce",
+      "original_sha256": "0c7badc23f4d68760b0e11c963c3a62b6887ca12f847d5db3de92467e2f288f5"
+    },
+    {
+      "path": "Menu/ENGLISH/US/T110.MGB",
+      "sha256": "f46712d8feb6d460d5556849084d9b8351e87460019ac846feb92c9400d38938",
+      "original_sha256": "7c34e6db74273acc9b055a05806d527f1a14805f7a55643bb20bfdfafbd81de2"
+    },
+    {
+      "path": "Menu/ENGLISH/US/T200.MGB",
+      "sha256": "ee603aeb186371196d380169d4f80e9a7928394c739911dc7355792dcc714535",
+      "original_sha256": "dd576bb25d2c550ca3fb631475adf167acf37427753f0672946d061cb24c3a80"
+    },
+    {
+      "path": "Menu/ENGLISH/US/T300.MGB",
+      "sha256": "f9703c59490d1acf8fdf489e67bb3e751f7e6456ef093923a43c9be006656217",
+      "original_sha256": "2330e1b409b1d2cac2ae389d1aa136229e1cf053d24458517c97ebd3ce1899da"
+    },
+    {
+      "path": "Menu/ENGLISH/US/T310.MGB",
+      "sha256": "d5e315367f440e348b8d4aaad7f979388343d064ed7d7a3a89b8ce4be7c94b60",
+      "original_sha256": "2a7ef6c037129ea25daae30d38e23bdcfcda3aa3c9c9d54ca1fc5f88736d9858"
+    },
+    {
+      "path": "Menu/ENGLISH/US/T320.MGB",
+      "sha256": "ae3735c32f1ede7f1ba40e9eb884dfd6d35a3b123d0914d6ab78b0d3bd407ae4",
+      "original_sha256": "d595a05c145d95762677e18ac86dcf96cd4bcfceb83757933b9eb434a4863ed2"
+    },
+    {
+      "path": "Menu/ENGLISH/US/T400.MGB",
+      "sha256": "99c0d6452c021ee6c8c9d66de02dc7854d0afd34c15d91765904c49a9eeac994",
+      "original_sha256": "aef9d9ae9dea9d929ae50fbad5249e98b9451d63ee4b9974527b8f13b6ef3b35"
+    },
+    {
+      "path": "Menu/ENGLISH/US/T610.MGB",
+      "sha256": "20fdf226cacbac629c3672463051aaaf221ef2a553a2324901429da29d7090b9",
+      "original_sha256": "7ca39484439409910b6ccaa5e697d38c93824c57d2f591fb05e611e9920d87ec"
+    },
+    {
+      "path": "Menu/ENGLISH/US/TE.MGB",
+      "sha256": "4f70666e2abb445cf22f87216e3931787870dcd49129ebceb22645bc173f886f",
+      "original_sha256": "f484beab26d0f6409db972fe273ae2e6c982e5b38b458d41bc55ff3d3ba41c88"
+    },
+    {
+      "path": "Menu/ENGLISH/US/TFI.MGB",
+      "sha256": "f5427e864fa1263cf3a71bc08c9502ee83a83acfcd9fb9b3714ef797a7142000",
+      "original_sha256": "2f89e2ba228b155a2ff3d993c984b9c6c26c15955160dc369882bcae44a778d8"
+    },
+    {
+      "path": "Menu/ENGLISH/US/TSG.MGB",
+      "sha256": "4fd11e5c3e31d485c3e12b523b89f03ff66664daf1d43452de3fd0e30e6367e0",
+      "original_sha256": "a005d3daa4969f5b55ed1132e1b4d15e568a4e6454dd4bd72a9438d8404e2788"
+    },
+    {
+      "path": "Menu/ENGLISH/US/TSK.MGB",
+      "sha256": "01caf3116efe372b28c651057603a47f6c59f3f0732d73a6e76914fb4c336253",
+      "original_sha256": "e3240c71722f11e5d4b5ad138359711125c1ac3a5b87138b7f2e6310be32863f"
+    },
+    {
+      "path": "Menu/ENGLISH/US/TSPC.MGB",
+      "sha256": "925dd77eeff53ae111655b9f3f99452804769dfe3f921879dcd9d92ef918b04e",
+      "original_sha256": "8f80c2d06af771f993fac8d27ded82142569ae7b8c1a627761c2fddc9b003b6f"
+    },
+    {
+      "path": "Menu/ENGLISH/US/TWC.MGB",
+      "sha256": "6cbbdb88b56d199efda9aaab3f133450b81a3377843038b084cf9d8a608cc0a7",
+      "original_sha256": "56ebb421e144457de6cf80c7cd303c52d43279ed7a36e261ff6a69f1c4c7ab49"
+    }
+  ]
+}

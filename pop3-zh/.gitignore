@@ -1,0 +1,9 @@
+/toolchain/
+/venv/
+/work/
+/build/
+/dist/
+/handoff/
+/data/audio/
+__pycache__/
+*.pyc

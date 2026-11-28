@@ -1,0 +1,44 @@
+[
+  {
+    "font": 24,
+    "page": 0,
+    "width": 256,
+    "height": 128,
+    "fnv1a": 1667969815
+  },
+  {
+    "font": 24,
+    "page": 1,
+    "width": 256,
+    "height": 128,
+    "fnv1a": 1968465060
+  },
+  {
+    "font": 24,
+    "page": 2,
+    "width": 64,
+    "height": 128,
+    "fnv1a": 1240272662
+  },
+  {
+    "font": 54,
+    "page": 0,
+    "width": 512,
+    "height": 256,
+    "fnv1a": 4043963556
+  },
+  {
+    "font": 54,
+    "page": 1,
+    "width": 512,
+    "height": 256,
+    "fnv1a": 2491806027
+  },
+  {
+    "font": 54,
+    "page": 2,
+    "width": 512,
+    "height": 256,
+    "fnv1a": 2596211677
+  }
+]
