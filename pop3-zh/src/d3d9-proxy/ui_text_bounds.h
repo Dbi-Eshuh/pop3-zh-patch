@@ -32,10 +32,22 @@ static void install_ui_text_bounds() {
     auto base = (unsigned char*)GetModuleHandleA(nullptr);
     auto entry = base+0x3e9180;
     const unsigned char prologue[] = {0x83,0xec,0x20,0x8b,0x4c,0x24,0x58};
+    const unsigned char fullSig[] = {0x83,0xec,0x20,0x8b,0x4c,0x24,0x58,0x8b,0x44,0x24,0x5c,0x53,0x55,0x56,0x57,0x83};
+    const unsigned char drawSig[] = {0x8b,0x41,0x40,0x85,0xc0,0x74,0x05,0xe9};
     auto draw = (NativeTextControlDraw*)(base+0x596a18);
     if (memcmp(entry, prologue, sizeof(prologue)) ||
         *draw != (NativeTextControlDraw)(base+0x4e7f60)) {
-        logmsg("[ui] unsupported native tutorial text instructions"); return;
+        // Fallback: dynamically locate UI quad emitter and text control draw vtable slot
+        auto text = pe_section(base, ".text");
+        auto rdata = pe_section(base, ".rdata");
+        entry = find_bytes(text, fullSig, sizeof(fullSig));
+        auto drawFn = find_bytes(text, drawSig, sizeof(drawSig));
+        draw = drawFn ? reinterpret_cast<NativeTextControlDraw*>(find_aligned_pointer(rdata, drawFn)) : nullptr;
+        if (!entry || !draw) {
+            logmsg("[ui] unsupported native tutorial text instructions"); return;
+        }
+        logmsg("[ui] tutorial text bounds dynamically located (quad=%x drawSlot=%x)",
+               (unsigned)(entry - base), (unsigned)((unsigned char*)draw - base));
     }
     // No relative instruction in this seven-byte prologue.
     auto trampoline = (unsigned char*)VirtualAlloc(nullptr, 12, MEM_COMMIT|MEM_RESERVE, PAGE_EXECUTE_READWRITE);

@@ -106,12 +106,21 @@ def main(previous_package=None):
     run('-Restore')
     assert hashes(sandbox) == pristine
     sandbox = old_sandbox
-    # An unsupported resource must fail before installing anything.
-    menu = sandbox/'Menu/ENGLISH/P3Main.mgb'
-    menu.write_bytes(menu.read_bytes()+b'modified')
+    # A corrupted/non-Magma font file must fail before installing anything.
+    font_file = sandbox/'Menu/ENGLISH/Fonts/POP3_24.mft'
+    font_file.write_bytes(b'CORRUPTED_NOT_MAGMA_FONT')
     modified = hashes(sandbox)
     run(success=False)
     assert hashes(sandbox) == modified
+    # A valid non-Steam edition (different EXE hash or minor MGB difference) must
+    # succeed in compatibility mode while preserving full backup & restore.
+    font_file.write_bytes((ROOT/'work/handoff-original/Menu/Fonts/POP3_24.mft').read_bytes())
+    (sandbox/'POP3.EXE').write_bytes((sandbox/'POP3.EXE').read_bytes() + b'UBISOFT_CONNECT_EDITION')
+    ubisoft_before = hashes(sandbox)
+    run()
+    run('-Restore')
+    assert hashes(sandbox) == ubisoft_before
+    shutil.copy2(exe_source, sandbox/'POP3.EXE')
     # A real previous release uses a different resource directory. Exercise its
     # script and backups, including a file that predates the original install.
     if previous_package:

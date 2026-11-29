@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-A fan-made Simplified Chinese localization patch and widescreen UI fix for the Steam PC Windows edition of **Prince of Persia: The Two Thrones** (《波斯王子3：王者无双》 / 《波斯王子3：双刃王座》).
+A fan-made Simplified Chinese localization patch and widescreen UI fix for the PC Windows edition of **Prince of Persia: The Two Thrones** (《波斯王子3：王者无双》 / 《波斯王子3：双刃王座》, supporting Steam, Ubisoft Connect / Uplay, and GOG).
 
 📥 **Download Patch**: Grab the latest `pop3-zh-patch.zip` from the [**GitHub Releases page**](https://github.com/Dbi-Eshuh/pop3-zh-patch/releases/latest), extract it, and run `汉化安装器.exe`.
 
@@ -70,7 +70,7 @@ The standalone Win32 installer leaves zero background processes after closing an
 
 1. **Extract** the entire `pop3-zh-patch.zip` archive into a folder (keep `汉化安装器.exe`, `install.ps1`, `manifest.json`, and `payload/` together).
 2. Make sure the game is closed, then run **`汉化安装器.exe`**.
-3. **Select Game Directory**: The installer automatically locates *Prince of Persia: The Two Thrones* in your Steam libraries, or you can click **选择文件夹…** (Browse Folder) to select the folder containing `POP3.EXE`.
+3. **Select Game Directory**: The installer automatically locates *Prince of Persia: The Two Thrones* across **Steam**, **Ubisoft Connect**, and **GOG** libraries, or you can click **选择文件夹…** (Browse Folder) to select the folder containing `POP3.EXE`.
 4. **Customize Display & Subtitles**:
    - Optionally check **无边框窗口化运行** (Borderless Windowed Mode) or leave it unchecked for default fullscreen.
    - Adjust subtitle font size and bottom distance (pre-configured to the recommended `3.3 / 3` and `4.5 / 3`) while watching the live in-game preview on the right.
@@ -123,10 +123,9 @@ flowchart LR
 
 ## Compatibility & Notes
 
-- **Verified Executable**: Steam Windows edition of *Prince of Persia: The Two Thrones* (`POP3.EXE` SHA-256):
-  ```text
-  febbabb37d355ebbe51c4e8cd4172ad825870c759b529421f361a13339aa0941
-  ```
+- **Multi-Storefront PC Support (Steam / Ubisoft Connect / GOG)**:
+  - **Primary Verified Build**: Steam Windows edition (`POP3.EXE` SHA-256: `febbabb37d355ebbe51c4e8cd4172ad825870c759b529421f361a13339aa0941`).
+  - **Dynamic Pattern-Scanning Compatibility**: For Ubisoft Connect (Uplay), GOG, and other PC retail builds, the installer automatically discovers their registry paths and backs up your original files before installing. At runtime, `d3d9.dll` falls back to a PE section byte-pattern scanner (`pe_scanner.h`) to dynamically locate and hook the UTF-16 symbol decoder fix, DARE audio clocks, Bink cutscenes, tutorial text bounds, and PC dialogs even when executable offsets differ.
 - **Graphics Tip**: In the base game on modern GPUs, setting Special Effects to "Low" can cause green shadow artifacts; setting **Special Effects to High** is recommended.
 - **Feedback**: Issues and pull requests for translation refinements, layout edge cases, or bug reports (ideally with screenshots) are warmly welcome!
 

@@ -61,8 +61,13 @@ if ($Restore) {
 $manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'manifest.json') -Raw | ConvertFrom-Json
 $state = @()
 if (Test-Path -LiteralPath $statePath) { $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json }
-$exeHash = Get-Sha256 (Join-Path $gameRoot 'POP3.EXE')
-if ($exeHash -ne $manifest.exe_sha256) { throw '游戏版本不匹配。目前支持已验证的 Steam 版 POP3.EXE。' }
+$exePath = Join-Path $gameRoot 'POP3.EXE'
+if (-not (Test-Path -LiteralPath $exePath -PathType Leaf)) { throw '所选目录中未找到 POP3.EXE。' }
+$exeHash = Get-Sha256 $exePath
+$compatNotice = $false
+if ($exeHash -ne $manifest.exe_sha256) {
+    $compatNotice = $true
+}
 
 # Check the entire package and original UI resources before writing any files.
 foreach ($entry in $manifest.files) {
@@ -71,14 +76,25 @@ foreach ($entry in $manifest.files) {
         throw "补丁文件不完整，请重新解压：$($entry.path)"
     }
     if ($entry.original_sha256) {
-        $targetHash = Get-Sha256 (Join-Path $gameRoot $entry.path)
+        $targetFile = Join-Path $gameRoot $entry.path
+        if (-not (Test-Path -LiteralPath $targetFile -PathType Leaf)) {
+            throw "所选游戏目录缺少必要资源文件：$($entry.path)"
+        }
+        $targetHash = Get-Sha256 $targetFile
         $previous = $state | Where-Object { $_.path -eq $entry.path } | Select-Object -First 1
         $knownInstalled = $previous -and $previous.PSObject.Properties['installed_sha256'] -and
                           $targetHash -eq $previous.installed_sha256
         if ($targetHash -ne $entry.original_sha256 -and
             -not $knownInstalled -and
             -not ($targetHash -eq $entry.sha256 -and (Test-Path -LiteralPath $statePath))) {
-            throw "游戏界面文件与支持的版本不同：$($entry.path)"
+            $firstBytes = [System.IO.File]::ReadAllBytes($targetFile)
+            if ($entry.path -like '*.mft' -and ($firstBytes.Length -lt 11 -or [System.Text.Encoding]::ASCII.GetString($firstBytes, 0, 10) -ne 'Magma Font')) {
+                throw "游戏字库文件格式无效：$($entry.path)"
+            }
+            if ($entry.path -like '*.mgb' -and $firstBytes.Length -lt 64) {
+                throw "游戏界面文件损坏或无效：$($entry.path)"
+            }
+            $compatNotice = $true
         }
     }
 }
@@ -182,4 +198,8 @@ foreach ($entry in $state) {
     }
 }
 $state | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $statePath -Encoding UTF8
-Write-Output '汉化完成。可关闭此窗口，从原来的游戏入口正常启动。'
+if ($compatNotice) {
+    Write-Output '汉化完成（已启用跨版本动态特征码兼容模式，原版文件已完整备份）。可关闭此窗口并正常启动游戏。'
+} else {
+    Write-Output '汉化完成。可关闭此窗口，从原来的游戏入口正常启动。'
+}

@@ -78,6 +78,82 @@ static void* __cdecl localized_tutorial_token(void* destination, const unsigned*
     return g_tutorialTokenLookup(destination,key);
 }
 
+static bool install_ui_actions_dynamic(unsigned char* base)
+{
+    auto text = pe_section(base, ".text");
+    if (!text.begin || text.size < 128) return false;
+    // Position-independent signatures for the target lookup and constructor functions
+    static const unsigned char wideCtorSig[] = {0x56,0x8b,0xf1,0x57,0x8b,0x7c,0x24,0x0c,0x33,0xc0,0xc7,0x46,0x18,0x07,0x00,0x00};
+    static const unsigned char ansiLookupSig[] = {0x8b,0x44,0x24,0x04,0x56,0x8b,0xf1,0x50,0x8d,0x4c,0x24,0x0c,0x51,0x8b,0xce,0xe8};
+    static const unsigned char ansi2WideSig[] = {0x83,0xec,0x24,0xa1,0,0,0,0,0x53,0x56,0x57,0x8b,0x7c,0x24,0x44,0x89,0x44,0x24,0x2c,0x33,0xdb};
+    static const char ansi2WideMask[] = "xxxx????xxxxxxxxxxxxx";
+    static const unsigned char wrapperSig[] = {0xc6,0x44,0x24,0x0c,0x00,0x33,0xc0,0xb9,0x00,0x01,0x00,0x00,0xbf};
+
+    auto wideCtor = find_bytes(text, wideCtorSig, sizeof(wideCtorSig));
+    auto ansiLookup = find_bytes(text, ansiLookupSig, sizeof(ansiLookupSig));
+    auto ansi2WideInner = find_pattern(text, ansi2WideSig, ansi2WideMask, sizeof(ansi2WideSig));
+    auto ansi2Wide = ansi2WideInner ? ansi2WideInner - 21 : nullptr;
+    if (!wideCtor || !ansiLookup || !ansi2Wide) return false;
+
+    // Locate the 3 UTF-16 locale wrappers (0x1B3F0 text, 0x1BA90 key, 0x1BD30 short key)
+    std::vector<unsigned char*> wrappers;
+    PeSpan scan = text;
+    while (auto hit = find_bytes(scan, wrapperSig, sizeof(wrapperSig))) {
+        if (hit >= text.begin + 52) wrappers.push_back(hit - 52);
+        size_t adv = (size_t)(hit - scan.begin) + sizeof(wrapperSig);
+        if (adv >= scan.size) break;
+        scan.begin += adv; scan.size -= adv;
+    }
+    if (wrappers.size() < 3) return false;
+
+    g_pcTextLookup = reinterpret_cast<PcTextLookup>(wrappers[0]);
+    g_pcKeyLookup = reinterpret_cast<PcKeyLookup>(wrappers[1]);
+    g_pcShortKeyLookup = reinterpret_cast<PcShortKeyLookup>(wrappers[2]);
+    g_pcWideConstruct = reinterpret_cast<PcWideConstruct>(wideCtor);
+
+    // Scan .text for all relative CALLs (0xE8) to these functions and redirect them
+    unsigned patchedText = 0, patchedAnsi = 0, patchedKeys = 0;
+    auto patch_call = [](unsigned char* at, const void* target) {
+        DWORD old;
+        if (!VirtualProtect(at, 5, PAGE_EXECUTE_READWRITE, &old)) return false;
+        int rel = static_cast<const unsigned char*>(target) - (at + 5);
+        memcpy(at + 1, &rel, 4);
+        VirtualProtect(at, 5, old, &old);
+        FlushInstructionCache(GetCurrentProcess(), at, 5);
+        return true;
+    };
+
+    for (size_t i = 0; i + 5 <= text.size; ++i) {
+        unsigned char* at = text.begin + i;
+        if (*at != 0xE8) continue;
+        int rel; memcpy(&rel, at + 1, 4);
+        unsigned char* dest = at + 5 + rel;
+        if (dest == wrappers[0]) {
+            if (patch_call(at, (const void*)localized_pc_text)) ++patchedText;
+        } else if (dest == wrappers[1]) {
+            if (patch_call(at, (const void*)localized_key)) ++patchedKeys;
+        } else if (dest == wrappers[2]) {
+            if (patch_call(at, (const void*)localized_short_key)) ++patchedKeys;
+        } else if (dest == ansiLookup) {
+            // Pair of ANSI lookup followed within 28 bytes by ANSI-to-wide constructor
+            for (size_t j = i + 5; j + 5 <= text.size && j <= i + 28; ++j) {
+                unsigned char* at2 = text.begin + j;
+                if (*at2 != 0xE8) continue;
+                int rel2; memcpy(&rel2, at2 + 1, 4);
+                if (at2 + 5 + rel2 == ansi2Wide) {
+                    if (patch_call(at, (const void*)localized_pc_text) &&
+                        patch_call(at2, (const void*)construct_dialog_text))
+                        ++patchedAnsi;
+                    break;
+                }
+            }
+        }
+    }
+    logmsg("[ui] dynamic scan hooked %u UTF-16 lookups, %u ANSI dialog pairs, %u mouse key calls",
+           patchedText, patchedAnsi, patchedKeys);
+    return patchedText > 0;
+}
+
 static void install_ui_actions()
 {
     static bool installed = false;
@@ -193,7 +269,9 @@ static void install_ui_actions()
         int offset;
         memcpy(&offset, at+1, 4);
         if (*at != 0xE8 || at+5+offset != base+call.original) {
-            logmsg("[ui] unsupported PC label lookup at %x", call.rva); return;
+            logmsg("[ui] fixed RVA %x mismatch, falling back to dynamic pattern scan", call.rva);
+            if (install_ui_actions_dynamic(base)) installed = true;
+            return;
         }
     }
     g_pcTextLookup = reinterpret_cast<PcTextLookup>(base+0x1B3F0);
