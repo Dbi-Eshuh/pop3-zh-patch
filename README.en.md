@@ -64,7 +64,7 @@ Detects the visible bounds of native on-screen tutorial prompts in real time and
 
 ### Option 1: GUI Installer (Recommended)
 
-The standalone Win32 installer leaves zero background processes after closing and includes a **live 16:9 / 16:10 / 4:3 subtitle previewer rendered over a real in-game scene**.
+The standalone Win32 installer leaves zero background processes after closing, checks for new **GitHub Release updates asynchronously on launch**, and includes a **live 16:9 / 16:10 / 4:3 subtitle previewer rendered over a real in-game scene**.
 
 ![Installer GUI](docs/images/installer-ui.jpg)
 

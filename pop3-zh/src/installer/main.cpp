@@ -9,6 +9,7 @@
 #include <commctrl.h>
 #include <shobjidl.h>
 #include <shellapi.h>
+#include <winhttp.h>
 #include <filesystem>
 #include <fstream>
 #include <regex>
@@ -20,17 +21,21 @@
 #include "../caption_geometry.h"
 
 namespace fs = std::filesystem;
+static const wchar_t* kCurrentVersion = L"v1.0.0";
+static const wchar_t* kReleasesUrl = L"https://github.com/Dbi-Eshuh/pop3-zh-patch/releases/latest";
 static fs::path packageDir;
 static HWND mainWindow, directoryBox, borderlessBox, statusBox, installButton, restoreButton, browseButton, findButton;
-static HWND subtitleBoxes[4], defaultsButton;
+static HWND subtitleBoxes[4], defaultsButton, updateButton;
 static const wchar_t* subtitleDefaults[] = {L"3.3", L"3", L"4.5", L"3"};
 static const char* subtitleKeys[] = {"dialogue_height", "dialogue_bottom", "movie_height", "movie_bottom"};
 struct SubtitleOptions { double value[4] = {3.3, 3.0, 4.5, 3.0}; };
 static HFONT uiFont, boldFont, hintFont, titleFont;
 static HBRUSH bgBrush;
-static bool busy = false;
+static bool busy = false, hasNewVersion = false;
+static std::wstring latestTagUrl = kReleasesUrl;
 static const UINT Finished = WM_APP + 1;
-enum { Directory=100, Browse, Find, Borderless, Install, Restore, Defaults };
+static const UINT UpdateChecked = WM_APP + 2;
+enum { Directory=100, Browse, Find, Borderless, Install, Restore, Defaults, CheckUpdate };
 
 static std::wstring wide(const std::string& s) {
     int n = MultiByteToWideChar(CP_UTF8, 0, s.data(), (int)s.size(), nullptr, 0);
@@ -202,6 +207,78 @@ static void detect() {
     }
 }
 struct Result { DWORD code; std::wstring message; };
+struct UpdateInfo { bool ok = false, newer = false, manual = false; std::wstring tag, url; };
+
+static int compare_versions(const std::wstring& a, const std::wstring& b) {
+    auto parse = [](const std::wstring& s) {
+        std::vector<int> nums;
+        int cur = 0; bool inNum = false;
+        for (wchar_t c : s) {
+            if (c >= L'0' && c <= L'9') { cur = cur * 10 + (c - L'0'); inNum = true; }
+            else if (inNum) { nums.push_back(cur); cur = 0; inNum = false; }
+        }
+        if (inNum) nums.push_back(cur);
+        return nums;
+    };
+    auto va = parse(a), vb = parse(b);
+    size_t n = std::max(va.size(), vb.size());
+    for (size_t i = 0; i < n; ++i) {
+        int xa = i < va.size() ? va[i] : 0;
+        int xb = i < vb.size() ? vb[i] : 0;
+        if (xa != xb) return xa < xb ? -1 : 1;
+    }
+    return 0;
+}
+
+static void check_github_update(bool manual) {
+    if (manual && updateButton) SetWindowTextW(updateButton, L"正在检查更新…");
+    std::thread([manual] {
+        auto info = new UpdateInfo();
+        info->manual = manual;
+        info->url = kReleasesUrl;
+        HINTERNET session = WinHttpOpen(L"Pop3ZhPatchInstaller/1.0", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+                                        WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+        if (session) {
+            WinHttpSetTimeouts(session, 3500, 3500, 4000, 4000);
+            HINTERNET connect = WinHttpConnect(session, L"api.github.com", INTERNET_DEFAULT_HTTPS_PORT, 0);
+            if (connect) {
+                HINTERNET request = WinHttpOpenRequest(connect, L"GET", L"/repos/Dbi-Eshuh/pop3-zh-patch/releases/latest",
+                                                       nullptr, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE);
+                if (request) {
+                    const wchar_t* headers = L"Accept: application/vnd.github+json\r\nUser-Agent: Pop3ZhPatchInstaller\r\n";
+                    if (WinHttpSendRequest(request, headers, -1L, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) &&
+                        WinHttpReceiveResponse(request, nullptr)) {
+                        DWORD status = 0, sz = sizeof(status);
+                        WinHttpQueryHeaders(request, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
+                                            WINHTTP_HEADER_NAME_BY_INDEX, &status, &sz, WINHTTP_NO_HEADER_INDEX);
+                        if (status == 200) {
+                            std::string body;
+                            DWORD avail = 0, read = 0;
+                            while (WinHttpQueryDataAvailable(request, &avail) && avail > 0 && body.size() < 65536) {
+                                std::vector<char> buf(avail);
+                                if (WinHttpReadData(request, buf.data(), avail, &read) && read > 0)
+                                    body.append(buf.data(), read);
+                                else break;
+                            }
+                            std::smatch mTag, mUrl;
+                            if (std::regex_search(body, mTag, std::regex(R"json("tag_name"\s*:\s*"([^"]+)")json"))) {
+                                info->ok = true;
+                                info->tag = wide(mTag[1].str());
+                                info->newer = compare_versions(kCurrentVersion, info->tag) < 0;
+                                if (std::regex_search(body, mUrl, std::regex(R"json("html_url"\s*:\s*"(https://github\.com/[^"]+)")json")))
+                                    info->url = wide(mUrl[1].str());
+                            }
+                        }
+                    }
+                    WinHttpCloseHandle(request);
+                }
+                WinHttpCloseHandle(connect);
+            }
+            WinHttpCloseHandle(session);
+        }
+        PostMessageW(mainWindow, UpdateChecked, 0, (LPARAM)info);
+    }).detach();
+}
 static Result run_installer(const std::wstring& game, bool restore, bool borderless, SubtitleOptions subtitles = {}) {
     SECURITY_ATTRIBUTES sa={sizeof(sa),nullptr,TRUE}; HANDLE read=nullptr,write=nullptr;
     if (!CreatePipe(&read,&write,&sa,0)) return {1,L"无法创建安装任务。"};
@@ -310,6 +387,13 @@ static LRESULT CALLBACK window_proc(HWND hwnd,UINT msg,WPARAM wp,LPARAM lp) {
             for(int i=0;i<4;++i) SetWindowTextW(subtitleBoxes[i],subtitleDefaults[i]);
             refresh_preview();
             return 0;
+        case CheckUpdate:
+            if (hasNewVersion) {
+                ShellExecuteW(hwnd, L"open", latestTagUrl.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+            } else {
+                check_github_update(true);
+            }
+            return 0;
         case Directory:
             if(HIWORD(wp)==CBN_SELCHANGE) {
                 int index=(int)SendMessageW(directoryBox,CB_GETCURSEL,0,0);
@@ -320,6 +404,33 @@ static LRESULT CALLBACK window_proc(HWND hwnd,UINT msg,WPARAM wp,LPARAM lp) {
             if(HIWORD(wp)==CBN_KILLFOCUS) load_option(text_of(directoryBox));
             return 0;
         }
+    }
+    if(msg==UpdateChecked) {
+        auto info=(UpdateInfo*)lp;
+        if(info->ok && info->newer) {
+            hasNewVersion=true;
+            latestTagUrl=info->url;
+            std::wstring btnLabel=L"发现新版本 "+info->tag+L"（点击下载）";
+            if(updateButton) SetWindowTextW(updateButton,btnLabel.c_str());
+            auto cur=text_of(statusBox);
+            std::wstring notice=L"\r\n[GitHub 更新提示] 检测到新版汉化补丁 "+info->tag+
+                L"（当前版本 "+kCurrentVersion+L"），点击右上角按钮即可前往 GitHub 下载更新！";
+            if(cur.find(L"[GitHub 更新提示]")==std::wstring::npos)
+                SetWindowTextW(statusBox,(cur+notice).c_str());
+            if(info->manual)
+                ShellExecuteW(hwnd, L"open", latestTagUrl.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+        } else {
+            if(updateButton) SetWindowTextW(updateButton, L"GitHub 主页 / 检查更新");
+            if(info->manual) {
+                auto cur=text_of(statusBox);
+                std::wstring msgText = info->ok
+                    ? (L"\r\n[版本检查] 当前已是最新版本（"+std::wstring(kCurrentVersion)+L"）。已为你打开 GitHub 发布页。")
+                    : L"\r\n[版本检查] 暂时无法连接 GitHub API，已直接为你打开浏览器前往 GitHub 发布页查看。";
+                SetWindowTextW(statusBox,(cur+msgText).c_str());
+                ShellExecuteW(hwnd, L"open", kReleasesUrl, nullptr, nullptr, SW_SHOWNORMAL);
+            }
+        }
+        delete info; return 0;
     }
     if(msg==Finished) {
         auto result=(Result*)lp; busy=false; enable_controls(true);
@@ -385,8 +496,9 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR,int show) {
     mainWindow=CreateWindowW(wc.lpszClassName,L"波斯王子3：王者无双 · 简体中文汉化补丁",style,CW_USEDEFAULT,CW_USEDEFAULT,
                              bounds.right-bounds.left,bounds.bottom-bounds.top,nullptr,nullptr,instance,nullptr);
 
-    control(L"STATIC",L"波斯王子3：王者无双 · 简体中文汉化",0,24,16,720,30,0,titleFont);
-    control(L"STATIC",L"古典衬线字库 · 宽屏菜单适配 · 中英双语字幕 · 保留英语原声",0,24,46,860,20,302,boldFont);
+    control(L"STATIC",L"波斯王子3：王者无双 · 简体中文汉化",0,24,16,620,30,0,titleFont);
+    control(L"STATIC",L"古典衬线字库 · 宽屏菜单适配 · 中英双语字幕 · 保留英语原声",0,24,46,660,20,302,boldFont);
+    updateButton=control(L"BUTTON",L"GitHub 主页 / 检查更新",WS_TABSTOP,856,24,200,34,CheckUpdate);
 
     // Group 1: Game directory & display mode
     control(L"BUTTON",L"游戏目录与显示",BS_GROUPBOX,24,84,612,118,0,boldFont);
@@ -433,7 +545,7 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR,int show) {
     previewClass.lpszClassName=L"Pop3SubtitlePreview";RegisterClassW(&previewClass);
     previewWindow=control(previewClass.lpszClassName,L"",0,668,172,372,418);
     control(L"STATIC",L"上图为字幕在屏幕中的位置示意，下图为字幕样式放大预览。",0,668,596,372,20,301,hintFont);
-    detect(); ShowWindow(mainWindow,show); UpdateWindow(mainWindow);
+    detect(); check_github_update(false); ShowWindow(mainWindow,show); UpdateWindow(mainWindow);
     MSG msg; while(GetMessageW(&msg,nullptr,0,0)>0) if(!IsDialogMessageW(mainWindow,&msg)) { TranslateMessage(&msg); DispatchMessageW(&msg); }
     DeleteObject(uiFont); DeleteObject(boldFont); DeleteObject(hintFont); DeleteObject(titleFont); DeleteObject(bgBrush);
     CoUninitialize(); return 0;
