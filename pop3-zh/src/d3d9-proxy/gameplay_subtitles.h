@@ -102,14 +102,16 @@ template<unsigned N> static void hook_voice_table(unsigned char* base, unsigned 
 }
 static void install_gameplay_subtitles()
 {
-    for (const auto& track : g_tracks) {
-        unsigned long id;
-        if (sscanf(track.movie.c_str(), "VOICE_%lx", &id) == 1)
-            g_voiceTracks[id] = &track;
+    static bool installed = false;
+    if (installed) return;
+    if (g_voiceTracks.empty()) {
+        for (const auto& track : g_tracks) {
+            unsigned long id;
+            if (sscanf(track.movie.c_str(), "VOICE_%lx", &id) == 1)
+                g_voiceTracks[id] = &track;
+        }
     }
-    char name[MAX_PATH]; GetModuleFileNameA(NULL, name, MAX_PATH);
-    const char* file = strrchr(name, '\\');
-    if (_stricmp(file ? file+1 : name, "POP3.EXE")) return;
+    if (!is_pop3_process()) return;
     auto base = (unsigned char*)GetModuleHandleA(NULL);
     // Stream, buffered software voice and multichannel voice implementations.
     // All share resource +4, float clock at slot 8, parameters at slot 12.
@@ -121,5 +123,8 @@ static void install_gameplay_subtitles()
     hook_voice_table<1>(base, 0x593de0, 0x4bca60, 0x4bc710, 0x4bc800, c1, sizeof(c1), p1, sizeof(p1));
     hook_voice_table<2>(base, 0x593e28, 0x4bd550, 0x4bd050, 0x4bd2d0, c2, sizeof(c2), p2, sizeof(p2));
     hook_voice_table<3>(base, 0x5945d8, 0x4c47d0, 0x4c4ed0, 0x4c4690, c3, sizeof(c3), p3, sizeof(p3));
-    logmsg("[voice] playback-clock captions installed: %u tracks", (unsigned)g_voiceTracks.size());
+    if (g_voiceHooks[0].clock) {
+        installed = true;
+        logmsg("[voice] playback-clock captions installed: %u tracks", (unsigned)g_voiceTracks.size());
+    }
 }

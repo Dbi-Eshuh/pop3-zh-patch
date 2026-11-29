@@ -25,10 +25,7 @@ static void __cdecl layout_ui_quad(float x0, float y0, float x1, float y1,
 }
 
 static void install_ui_text_bounds() {
-    if (g_origUiQuad) return;
-    char host[MAX_PATH]; GetModuleFileNameA(nullptr, host, MAX_PATH);
-    const char* file = strrchr(host, '\\');
-    if (_stricmp(file ? file+1 : host, "POP3.EXE")) return;
+    if (g_origUiQuad || !is_pop3_process()) return;
     auto base = (unsigned char*)GetModuleHandleA(nullptr);
     auto entry = base+0x3e9180;
     const unsigned char prologue[] = {0x83,0xec,0x20,0x8b,0x4c,0x24,0x58};

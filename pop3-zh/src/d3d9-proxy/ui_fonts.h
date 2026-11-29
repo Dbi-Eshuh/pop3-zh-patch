@@ -102,10 +102,8 @@ static IDirect3DBaseTexture9* replacement_ui_font(IDirect3DBaseTexture9* origina
 
 static void fix_ui_symbol_decode()
 {
-    char host[MAX_PATH];
-    GetModuleFileNameA(NULL, host, MAX_PATH);
-    const char* filename = strrchr(host, '\\');
-    if (_stricmp(filename ? filename+1 : host, "POP3.EXE")) return;
+    static bool fixed = false;
+    if (fixed || !is_pop3_process()) return;
     if (ui_font_pages().empty()) return;
     // POP3's controller-symbol switch truncates UTF-16 to BL at 0x4111AC (Steam RVA 0x111AC).
     // Thus 家 (0x5BB6), e.g., becomes the 0xB6 controller icon. Read BX instead:
@@ -116,10 +114,10 @@ static void fix_ui_symbol_decode()
     const unsigned char patched_sig[] = {0x0F,0xB7,0xC3,0x05,0x4D,0xFF,0xFF,0xFF,0x83,0xF8,0x0B};
     if (memcmp(at, expected, sizeof(expected)))
     {
-        if (!memcmp(at, patched_sig, sizeof(patched_sig))) return;
-        // Fallback: dynamically scan the .text section for Ubisoft Connect / GOG / other POP3.EXE builds
+        if (!memcmp(at, patched_sig, sizeof(patched_sig))) { fixed = true; return; }
+        // Fallback: dynamically scan the .text section for Retail DVD / No-CD / Ubisoft Connect / GOG builds
         auto text = pe_section(base, ".text");
-        if (find_bytes(text, patched_sig, sizeof(patched_sig))) return;
+        if (find_bytes(text, patched_sig, sizeof(patched_sig))) { fixed = true; return; }
         at = find_bytes(text, expected, sizeof(expected));
         if (!at)
         {
@@ -133,5 +131,6 @@ static void fix_ui_symbol_decode()
     at[1] = 0xB7;
     VirtualProtect(at, sizeof(expected), old, &old);
     FlushInstructionCache(GetCurrentProcess(), at, sizeof(expected));
+    fixed = true;
     logmsg("[ui] fixed UTF-16 controller-symbol decoding");
 }

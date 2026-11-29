@@ -78,7 +78,11 @@ foreach ($entry in $manifest.files) {
     if ($entry.original_sha256) {
         $targetFile = Join-Path $gameRoot $entry.path
         if (-not (Test-Path -LiteralPath $targetFile -PathType Leaf)) {
-            throw "所选游戏目录缺少必要资源文件：$($entry.path)"
+            if ($entry.path -in @('Menu/ENGLISH/P3Main.mgb', 'Menu/ENGLISH/P3InGame.mgb', 'Menu/ENGLISH/Fonts/POP3_24.mft', 'Menu/ENGLISH/Fonts/POP3_54.mft')) {
+                throw "所选游戏目录缺少核心界面或字库文件：$($entry.path)"
+            }
+            $compatNotice = $true
+            continue
         }
         $targetHash = Get-Sha256 $targetFile
         $previous = $state | Where-Object { $_.path -eq $entry.path } | Select-Object -First 1

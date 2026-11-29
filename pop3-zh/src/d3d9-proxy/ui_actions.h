@@ -149,6 +149,30 @@ static bool install_ui_actions_dynamic(unsigned char* base)
             }
         }
     }
+    // Dynamically locate camera-reset tutorial prompt token hook (resource 0x0b00461d)
+    static const unsigned char camTokenSiteSig[] = {0x50,0xc7,0x44,0x24,0x28,0x1d,0x46,0x00,0x0b,0x89,0x4c,0x24,0x2c,0xe8};
+    static const unsigned char inputBindFnSig[] = {0x8a,0x41,0x08,0x84,0xc0,0x74,0x37,0x0f,0xb6,0x44,0x24,0x04,0x0f,0xb6,0x54,0x24};
+    static const unsigned char bindingsRefSig[] = {0x6a,0x00,0xb9,0,0,0,0,0xe8,0,0,0,0,0xc7,0x05};
+    static const char bindingsRefMask[] = "xxx????x????xx";
+    static const unsigned char activeDevRefSig[] = {0x83,0xc4,0x04,0x83,0xf8,0x02,0x75,0x13,0x8a,0x0d};
+    static const unsigned char localeRefSig[] = {0x88,0x5c,0x24,0x1c,0xe8,0,0,0,0,0x8b,0x0d,0,0,0,0,0x8d,0x54,0x24,0x48,0x52};
+    static const char localeRefMask[] = "xxxxx????xx????xxxxx";
+
+    auto camSite = find_bytes(text, camTokenSiteSig, sizeof(camTokenSiteSig));
+    auto bindFn = find_bytes(text, inputBindFnSig, sizeof(inputBindFnSig));
+    auto bindRef = find_pattern(text, bindingsRefSig, bindingsRefMask, sizeof(bindingsRefSig));
+    auto devRef = find_bytes(text, activeDevRefSig, sizeof(activeDevRefSig));
+    auto locRef = find_pattern(text, localeRefSig, localeRefMask, sizeof(localeRefSig));
+    if (camSite && bindFn && bindRef && devRef && locRef) {
+        unsigned char* callAt = camSite + 13;
+        int rel; memcpy(&rel, callAt + 1, 4);
+        g_tutorialTokenLookup = reinterpret_cast<TutorialTokenLookup>(callAt + 5 + rel);
+        g_inputBindingLookup = reinterpret_cast<InputBindingLookup>(bindFn);
+        memcpy(&g_inputBindings, bindRef + 3, 4);
+        memcpy(&g_activeInputDevice, devRef + 10, 4);
+        memcpy(&g_pcLocale, locRef + 11, 4);
+        patch_call(callAt, (const void*)localized_tutorial_token);
+    }
     logmsg("[ui] dynamic scan hooked %u UTF-16 lookups, %u ANSI dialog pairs, %u mouse key calls",
            patchedText, patchedAnsi, patchedKeys);
     return patchedText > 0;
@@ -157,10 +181,7 @@ static bool install_ui_actions_dynamic(unsigned char* base)
 static void install_ui_actions()
 {
     static bool installed = false;
-    if (installed) return;
-    char host[MAX_PATH]; GetModuleFileNameA(NULL, host, MAX_PATH);
-    const char* file = strrchr(host, '\\');
-    if (_stricmp(file ? file+1 : host, "POP3.EXE")) return;
+    if (installed || !is_pop3_process()) return;
     auto base = reinterpret_cast<unsigned char*>(GetModuleHandleA(NULL));
     const struct { unsigned rva, original; const void* replacement; } calls[] = {
         // All 58 callers of the native UTF-16 reader in the supported EXE.

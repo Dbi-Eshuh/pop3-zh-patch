@@ -413,8 +413,10 @@ static void __stdcall hkBinkClose(void* bink)
     if (g_origBinkClose) g_origBinkClose(bink);
 }
 
+static bool g_iatPatched = false;
 static void patch_iat()
 {
+    if (g_iatPatched) return;
     HMODULE bink = GetModuleHandleA("binkw32.dll");
     if (!bink) bink = LoadLibraryA("binkw32.dll");
     if (!bink) { logmsg("[bink] module missing"); return; }
@@ -448,6 +450,7 @@ static void patch_iat()
             else if (g_origBinkCopy && *slot == (void*)g_origBinkCopy) { VirtualProtect(slot, 4, PAGE_READWRITE, &dd.Size); *slot = (void*)hkBinkCopy; patched++; }
         }
     }
+    if (patched > 0) g_iatPatched = true;
     logmsg("[bink] iat patched %d slots", patched);
 }
 
@@ -1120,6 +1123,14 @@ public:
         logmsg("[d3d9] CreateDevice hr=%08x dev=%p %dx%d", hr, out ? *out : NULL,
                pp ? (int)pp->BackBufferWidth : 0, pp ? (int)pp->BackBufferHeight : 0);
         if (SUCCEEDED(hr) && out && *out && g_cfg.hook) {
+            // Re-run idempotent hooks at CreateDevice time in case a packed/encrypted
+            // wrapper (e.g. retail/platform DRM stub) only finished unpacking after Direct3DCreate9.
+            fix_ui_symbol_decode();
+            install_ui_actions();
+            install_ui_text_bounds();
+            install_native_ui_layout();
+            install_gameplay_subtitles();
+            patch_iat();
             hook_device(*out);
             enforce_borderless(*out);
             remember_backbuffer(*out);

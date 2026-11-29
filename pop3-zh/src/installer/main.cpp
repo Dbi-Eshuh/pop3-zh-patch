@@ -87,14 +87,25 @@ static std::vector<std::wstring> find_games() {
     const wchar_t* uninstalls[] = {
         L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 13530",
         L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Prince of Persia The Two Thrones",
+        L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Prince of Persia: The Two Thrones",
+        L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Prince of Persia - The Two Thrones",
+        L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{504D880E-00B6-456D-A033-8A776071E12E}",
         L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\1207659069_is1"
     };
     for (REGSAM view:{KEY_WOW64_32KEY,KEY_WOW64_64KEY}) {
         for (const wchar_t* key : uninstalls)
             add_game(games,registry(HKEY_LOCAL_MACHINE,key,L"InstallLocation",view));
-        // Ubisoft Connect / Uplay & retail Ubisoft registry keys
-        add_game(games,registry(HKEY_LOCAL_MACHINE,L"Software\\Ubisoft\\Prince of Persia The Two Thrones",L"InstallDir",view));
-        add_game(games,registry(HKEY_LOCAL_MACHINE,L"Software\\Ubisoft\\Prince of Persia: The Two Thrones",L"InstallDir",view));
+        // Ubisoft Connect / Uplay & retail DVD Ubisoft registry keys
+        for (const wchar_t* ubiKey : {
+            L"Software\\Ubisoft\\Prince of Persia The Two Thrones",
+            L"Software\\Ubisoft\\Prince of Persia: The Two Thrones",
+            L"Software\\Ubisoft\\Prince of Persia - The Two Thrones"
+        }) {
+            add_game(games,registry(HKEY_LOCAL_MACHINE,ubiKey,L"InstallDir",view));
+            add_game(games,registry(HKEY_LOCAL_MACHINE,ubiKey,L"InstallationDirectory",view));
+            scan_subkeys(games, HKEY_LOCAL_MACHINE, ubiKey, L"InstallDir", view);
+            scan_subkeys(games, HKEY_LOCAL_MACHINE, ubiKey, L"InstallationDirectory", view);
+        }
         scan_subkeys(games, HKEY_LOCAL_MACHINE, L"Software\\Ubisoft\\Launcher\\Installs", L"InstallDir", view);
         // GOG Galaxy & offline installer registry keys
         scan_subkeys(games, HKEY_LOCAL_MACHINE, L"Software\\GOG.com\\Games", L"path", view);
@@ -113,11 +124,17 @@ static std::vector<std::wstring> find_games() {
         for (const auto& dir:dirs) add_game(games,fs::path(library)/L"steamapps/common"/dir);
         add_game(games,fs::path(library)/L"steamapps/common/Prince of Persia Two Thrones");
     }
-    // Common Ubisoft Connect default install directories
+    // Common Ubisoft Connect & Retail DVD default install directories
     for (const wchar_t* common : {
         L"C:\\Program Files (x86)\\Ubisoft\\Ubisoft Game Launcher\\games\\Prince of Persia The Two Thrones",
         L"C:\\Program Files\\Ubisoft\\Ubisoft Game Launcher\\games\\Prince of Persia The Two Thrones",
-        L"D:\\Ubisoft Game Launcher\\games\\Prince of Persia The Two Thrones"
+        L"D:\\Ubisoft Game Launcher\\games\\Prince of Persia The Two Thrones",
+        L"C:\\Program Files (x86)\\Ubisoft\\Prince of Persia - The Two Thrones",
+        L"C:\\Program Files (x86)\\Ubisoft\\Prince of Persia The Two Thrones",
+        L"C:\\Program Files\\Ubisoft\\Prince of Persia - The Two Thrones",
+        L"C:\\Program Files\\Ubisoft\\Prince of Persia The Two Thrones",
+        L"C:\\GOG Games\\Prince of Persia - The Two Thrones",
+        L"D:\\GOG Games\\Prince of Persia - The Two Thrones"
     }) add_game(games, common);
     return games;
 }

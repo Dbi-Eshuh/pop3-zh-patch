@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-A fan-made Simplified Chinese localization patch and widescreen UI fix for the PC Windows edition of **Prince of Persia: The Two Thrones** (《波斯王子3：王者无双》 / 《波斯王子3：双刃王座》, supporting Steam, Ubisoft Connect / Uplay, and GOG).
+A fan-made Simplified Chinese localization patch and widescreen UI fix for the PC Windows edition of **Prince of Persia: The Two Thrones** (《波斯王子3：王者无双》 / 《波斯王子3：双刃王座》, supporting Steam, Ubisoft Connect / Uplay, GOG, and Retail DVD editions).
 
 📥 **Download Patch**: Grab the latest `pop3-zh-patch.zip` from the [**GitHub Releases page**](https://github.com/Dbi-Eshuh/pop3-zh-patch/releases/latest), extract it, and run `汉化安装器.exe`.
 
@@ -123,9 +123,9 @@ flowchart LR
 
 ## Compatibility & Notes
 
-- **Multi-Storefront PC Support (Steam / Ubisoft Connect / GOG)**:
+- **Universal PC Edition Support (Steam / Ubisoft Connect / GOG / Retail DVD)**:
   - **Primary Verified Build**: Steam Windows edition (`POP3.EXE` SHA-256: `febbabb37d355ebbe51c4e8cd4172ad825870c759b529421f361a13339aa0941`).
-  - **Dynamic Pattern-Scanning Compatibility**: For Ubisoft Connect (Uplay), GOG, and other PC retail builds, the installer automatically discovers their registry paths and backs up your original files before installing. At runtime, `d3d9.dll` falls back to a PE section byte-pattern scanner (`pe_scanner.h`) to dynamically locate and hook the UTF-16 symbol decoder fix, DARE audio clocks, Bink cutscenes, tutorial text bounds, and PC dialogs even when executable offsets differ.
+  - **Dynamic Pattern-Scanning & Unpacked-Stage Hook Architecture**: Because Steam, Ubisoft Connect, and GOG builds are all derived from the PC retail DVD release (differing mainly in platform DRM wrappers or minor patches), `d3d9.dll` includes a full PE byte-pattern scanner (`pe_scanner.h`) with two-stage initialization (`Direct3DCreate9` + `CreateDevice` lazy retry after wrapper unpacking). Even when executable offsets or filenames differ, it dynamically locates and hooks the UTF-16 symbol decoder fix, DARE audio clocks, Bink cutscenes, tutorial text bounds, PC dialogs/key labels, and 16:9/16:10 widescreen UI layout while backing up your original files for 1-click restoration.
 - **Graphics Tip**: In the base game on modern GPUs, setting Special Effects to "Low" can cause green shadow artifacts; setting **Special Effects to High** is recommended.
 - **Feedback**: Issues and pull requests for translation refinements, layout edge cases, or bug reports (ideally with screenshots) are warmly welcome!
 

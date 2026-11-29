@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | [English](README.en.md)
 
-这是为《波斯王子3：王者无双》（又译《波斯王子3：双刃王座》/ *Prince of Persia: The Two Thrones*，支持 Steam / Ubisoft Connect 育碧商城 / GOG 等 PC Windows 版）制作的民间简体中文汉化补丁与宽屏 UI 适配项目。
+这是为《波斯王子3：王者无双》（又译《波斯王子3：双刃王座》/ *Prince of Persia: The Two Thrones*，支持 Steam / Ubisoft Connect 育碧商城 / GOG / 零售光盘重售版等 PC Windows 版本）制作的民间简体中文汉化补丁与宽屏 UI 适配项目。
 
 📥 **直接下载汉化补丁**：前往 [**GitHub Releases 页面**](https://github.com/Dbi-Eshuh/pop3-zh-patch/releases/latest) 下载最新的 `pop3-zh-patch.zip`，解压后运行 `汉化安装器.exe` 即可一键安装。
 
@@ -129,9 +129,9 @@ flowchart LR
 
 ## 兼容性与游玩建议
 
-- **多平台版本支持（Steam / Ubisoft Connect 育碧商城 / GOG）**：
+- **全平台版本泛用支持（Steam / Ubisoft Connect 育碧商城 / GOG / 零售光盘版）**：
   - **完整验证基准版本**：Steam Windows 版《Prince of Persia: The Two Thrones》（`POP3.EXE` SHA-256：`febbabb37d355ebbe51c4e8cd4172ad825870c759b529421f361a13339aa0941`）。
-  - **跨版本动态特征码兼容**：针对育碧商城（Ubisoft Connect / Uplay）、GOG 等其他 PC 发行版，安装器支持自动识别其注册表安装路径，且 `d3d9.dll` 内置了 PE 代码段特征码动态扫描器（Pattern Scanner），即使 `POP3.EXE` 存在偏移差异，也能自动定位并挂载 UTF-16 字库解码修复、DARE 语音时钟字幕、Bink 过场字幕、教学边界避让与 PC 弹窗汉化，同时完整备份原版文件以支持一键无损还原。
+  - **跨版本动态特征码兼容（含光盘版 / 免 CD 版 / 平台加密壳版）**：由于 Steam、育碧商城与 GOG 版底层均基于零售光盘重售版构建，本补丁在 `d3d9.dll` 中内置了全套 **PE 代码段与虚表特征码动态扫描器（`pe_scanner.h`）**，并在 `Direct3DCreate9` 与 `CreateDevice` 双阶段支持延迟挂载（适应带平台加密壳的 EXE）。即使 `POP3.EXE` 偏移不同或被重命名，也能动态定位并挂载**UTF-16 字库解码修复、DARE 语音时钟字幕、Bink 过场字幕、教学边界避让、PC 弹窗/键名汉化以及 16:9/16:10 宽屏 UI 重排**，同时完整备份原版文件以支持一键无损还原。
 - **画面设置建议**：游戏原版在部分现代显卡上开启“低特殊效果”时会出现绿色阴影，建议在游戏图像设置中将**特殊效果设为“高”**。
 - **MOD 冲突提示**：本补丁通过 `d3d9.dll` 运作，未内置 DLL 链式加载器；若你同时安装了 ReShade 或其他同名 `d3d9.dll` 插件，请勿直接覆盖。
 - **问题反馈**：目前已通过字形覆盖、字幕布局、D3D9 状态恢复与多分辨率测试。由于老游戏流程较长，若你在游玩中发现任何漏译、排版错位或译文可以更地道的地方，非常欢迎提交 Issue（最好附上截图）。

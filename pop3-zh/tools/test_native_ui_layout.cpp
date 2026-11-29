@@ -165,6 +165,7 @@ int main() {
     assert(native_hud_offset(1280,800)==-128 && native_hud_offset(1920,1200)==-192);
     assert(native_hud_offset(1280,1024)==40);
     g_uiLayouts.clear();g_uiBase=nullptr;
+    g_vtRect1=g_vtRect2=g_vtPoint=g_vtList=nullptr;
     test_native_hud_loop();
     puts("PASS native UI: aspect scale, edge margins, save columns, popup center, resize reversibility, load/unload lifecycle");
 }

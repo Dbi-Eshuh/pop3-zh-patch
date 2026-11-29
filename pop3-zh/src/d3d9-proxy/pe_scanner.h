@@ -9,6 +9,16 @@ struct PeSpan {
     size_t size = 0;
 };
 
+static bool is_pop3_process() {
+    char host[MAX_PATH] = {};
+    GetModuleFileNameA(nullptr, host, MAX_PATH);
+    const char* file = strrchr(host, '\\');
+    file = file ? file + 1 : host;
+    // Skip the official configuration launcher frontend (PrinceOfPersia.exe)
+    if (!_stricmp(file, "PrinceOfPersia.exe") || !_stricmp(file, "Launcher.exe")) return false;
+    return true;
+}
+
 static PeSpan pe_section(unsigned char* base, const char* name) {
     if (!base) return {};
     auto dos = reinterpret_cast<IMAGE_DOS_HEADER*>(base);
