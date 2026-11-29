@@ -21,7 +21,7 @@
 #include "../caption_geometry.h"
 
 namespace fs = std::filesystem;
-static const wchar_t* kCurrentVersion = L"v1.0.0";
+static const wchar_t* kCurrentVersion = L"v1.1.0";
 static const wchar_t* kReleasesUrl = L"https://github.com/Dbi-Eshuh/pop3-zh-patch/releases/latest";
 static fs::path packageDir;
 static HWND mainWindow, directoryBox, borderlessBox, statusBox, installButton, restoreButton, browseButton, findButton;
